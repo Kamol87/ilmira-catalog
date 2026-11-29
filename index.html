@@ -250,8 +250,7 @@
   <script>
     const BOT_TOKEN = "7651132013:AAFfljOCKmdrx7XGvc3rdL396AnZsbVy58Y";
     const ADMIN_CHAT_ID = "8175871291";
-    const TELEGRAM_USERNAME = "";
-    const MAX_TG_LEN = 3800;
+    const TARGET_BOT_USERNAME = ""; // Можно указать юзернейм бота/аккаунта без @, например: Atabekov_Ilmira_bot
 
     const CATALOG = {
       "Сосиски": [
@@ -470,41 +469,41 @@
       return { lines, totalNet };
     }
 
-    function splitIntoTelegramMessages(header, lines, footer) {
-      const messages = [];
-      let current = `${header}\n`;
-
-      for (const line of lines) {
-        if ((current + line + "\n").length > MAX_TG_LEN) {
-          messages.push(current.trim());
-          current = `${header} (ч.2+)\n`;
-        }
-        current += `${line}\n`;
+    async function tryDirectBotSend(text) {
+      if (!BOT_TOKEN || !ADMIN_CHAT_ID) return false;
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: ADMIN_CHAT_ID,
+            text
+          })
+        });
+        const data = await res.json();
+        return Boolean(res.ok && data.ok);
+      } catch (_) {
+        return false;
       }
-
-      if ((current + footer).length > MAX_TG_LEN) {
-        messages.push(current.trim());
-        messages.push(`${header}\n${footer}`);
-      } else {
-        current += footer;
-        messages.push(current.trim());
-      }
-
-      return messages;
     }
 
-    async function sendTelegramText(text) {
-      const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: ADMIN_CHAT_ID,
-          text
-        })
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        throw new Error(data.description || "Ошибка Telegram API");
+    async function copyToClipboard(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        return true;
+      } catch (_) {
+        return false;
       }
     }
 
@@ -539,17 +538,30 @@
       }
 
       const { lines, totalNet } = buildOrderDetails();
-      const header = `ЗАКАЗ | ${company} | ${phone}`;
-      const footer = `ИТОГО: ${formatSum(totalNet)} сум`;
-      const parts = splitIntoTelegramMessages(header, lines, footer);
+      const message =
+        `ЗАКАЗ | ${company} | ${phone}\n` +
+        `${lines.join("\n")}\n` +
+        `ИТОГО: ${formatSum(totalNet)} сум`;
 
       const sendBtn = document.getElementById("confirmSendBtn");
       sendBtn.disabled = true;
-      sendBtn.textContent = "Отправка...";
+      sendBtn.textContent = "Подготовка...";
 
       try {
-        for (const part of parts) {
-          await sendTelegramText(part);
+        const sentDirect = await tryDirectBotSend(message);
+        const copied = await copyToClipboard(message);
+
+        if (sentDirect) {
+          alert("✅ Заказ отправлен!");
+        } else if (TARGET_BOT_USERNAME) {
+          window.open(`https://t.me/${TARGET_BOT_USERNAME}?text=${encodeURIComponent(message)}`, "_blank");
+          alert(copied
+            ? "✅ Текст заказа скопирован и открыт Telegram для отправки!"
+            : "✅ Открыт Telegram с готовым текстом заказа!");
+        } else {
+          alert(copied
+            ? "✅ Заказ готов и скопирован в буфер обмена! Вставьте его в нужный чат в Telegram."
+            : message);
         }
 
         Object.keys(cart).forEach((k) => delete cart[k]);
@@ -558,13 +570,6 @@
         modal.classList.remove("open");
         renderGrid();
         updateSummary();
-        alert("✅ Заказ отправлен!");
-
-        if (TELEGRAM_USERNAME && parts.length === 1) {
-          window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(parts[0])}`, "_blank");
-        }
-      } catch (err) {
-        alert("Не удалось отправить заказ: " + err.message);
       } finally {
         sendBtn.disabled = false;
         sendBtn.textContent = "Отправить заказ";
