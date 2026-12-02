@@ -55,6 +55,14 @@
       flex-direction: column;
       justify-content: space-between;
     }
+    .card-img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: #12151b;
+    }
     .title {
       font-size: 14px;
       font-weight: 600;
@@ -258,8 +266,8 @@
     const ADMIN_CHAT_ID = "5420506783";
     const TARGET_BOT_USERNAME = "";
 
-    // Если задан kgPerUnit (выход в кг на 1 шт./уп.), цена за 1 ед. = pricePerKg * kgPerUnit.
-    // Если kgPerUnit = null, pricePerKg считается фиксированной ценой за 1 штуку.
+    // По умолчанию фото ищутся по пути: images/<id>.jpg (например: images/p_03.jpg).
+    // При необходимости можно указать свой путь в поле img: "images/my_photo.jpg".
     const CATALOG = {
       "Сосиски и сардельки": [
         { id: "p_03", name: "Сосиски Рикко майда / Sosiski Ricco mayda (0.7kg)", pricePerKg: 77600, kgPerUnit: 0.7, returnable: true },
@@ -326,6 +334,10 @@
     const categories = Object.keys(CATALOG);
     let activeCategory = categories[0];
     const cart = {};
+
+    function getImageSrc(item) {
+      return item.img || `images/${item.id}.jpg`;
+    }
 
     function getUnitPrice(item) {
       if (item.kgPerUnit && item.kgPerUnit > 0) {
@@ -415,6 +427,16 @@
 
         const card = document.createElement("div");
         card.className = "card";
+
+        const imgEl = document.createElement("img");
+        imgEl.className = "card-img";
+        imgEl.src = getImageSrc(item);
+        imgEl.alt = item.name;
+        imgEl.loading = "lazy";
+        imgEl.onerror = () => {
+          imgEl.style.display = "none";
+        };
+        card.appendChild(imgEl);
 
         const title = document.createElement("div");
         title.className = "title";
