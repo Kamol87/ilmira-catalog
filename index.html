@@ -266,19 +266,18 @@
     const ADMIN_CHAT_ID = "5420506783";
     const TARGET_BOT_USERNAME = "";
 
-    // По умолчанию фото ищутся по пути: images/<id>.jpg (например: images/p_03.jpg).
-    // При необходимости можно указать свой путь в поле img: "images/my_photo.jpg".
+    // Файлы фото лежат рядом с index.html в корне репозитория.
     const CATALOG = {
       "Сосиски и сардельки": [
-        { id: "p_03", name: "Сосиски Рикко майда / Sosiski Ricco mayda (0.7kg)", pricePerKg: 77600, kgPerUnit: 0.7, returnable: true },
-        { id: "p_05", name: "Сосиска \"Молочные ТК\" / Molochkie TK (kg)", pricePerKg: 42200, kgPerUnit: null, returnable: true },
-        { id: "p_08", name: "\"Молочные ТК\" Газ / Molochkie TK Gaz (0.7kg)", pricePerKg: 42200, kgPerUnit: 0.7, returnable: true },
+        { id: "p_03", name: "Сосиски Рикко майда / Sosiski Ricco mayda (0.7kg)", pricePerKg: 77600, kgPerUnit: 0.7, img: "rikc.jpg", returnable: true },
+        { id: "p_05", name: "Сосиска \"Молочные ТК\" / Molochkie TK (kg)", pricePerKg: 42200, kgPerUnit: null, img: "mtk.jpg", returnable: true },
+        { id: "p_08", name: "\"Молочные ТК\" Газ / Molochkie TK Gaz (0.7kg)", pricePerKg: 42200, kgPerUnit: 0.7, img: "molat.jpg", returnable: true },
         { id: "p_21", name: "Сосиски Атабеков \"Пиканто\" / Atabekov \"Pikanto\"", pricePerKg: 35300, kgPerUnit: null, returnable: true },
-        { id: "p_22", name: "Сосиски Атабеков \"Сыром\" / Atabekov \"Sirom\"", pricePerKg: 27800, kgPerUnit: null, returnable: true },
-        { id: "p_23", name: "\"Атабеков\" \"Canada\" / Atabekov \"Canada\"", pricePerKg: 25100, kgPerUnit: null, returnable: true },
-        { id: "p_24", name: "Сосиски \"Для завтрака\" в/у / Dlya zavtraka v/k (0.45kg)", pricePerKg: 31500, kgPerUnit: 0.45, returnable: true },
-        { id: "p_29", name: "Сосиски Егерские Атабеков / Egerskie Atabekov plita (0.7kg)", pricePerKg: 75200, kgPerUnit: 0.7, returnable: true },
-        { id: "p_30", name: "Сосиска Сарделька / Sardelka (1,1 кг)", pricePerKg: 41500, kgPerUnit: null, returnable: true },
+        { id: "p_22", name: "Сосиски Атабеков \"Сыром\" / Atabekov \"Sirom\"", pricePerKg: 27800, kgPerUnit: null, img: "cansir.jpg", returnable: true },
+        { id: "p_23", name: "\"Атабеков\" \"Canada\" / Atabekov \"Canada\"", pricePerKg: 25100, kgPerUnit: null, img: "can.jpg", returnable: true },
+        { id: "p_24", name: "Сосиски \"Для завтрака\" в/у / Dlya zavtraka v/k (0.45kg)", pricePerKg: 31500, kgPerUnit: 0.45, img: "dlya.jpg", returnable: true },
+        { id: "p_29", name: "Сосиски Егерские Атабеков / Egerskie Atabekov plita (0.7kg)", pricePerKg: 75200, kgPerUnit: 0.7, img: "ege.jpg", returnable: true },
+        { id: "p_30", name: "Сосиска Сарделька / Sardelka (1,1 кг)", pricePerKg: 41500, kgPerUnit: null, img: "sard.jpg", returnable: true },
         { id: "p_33", name: "\"Для завтрака М\" / \"Dlya zavtraka M\" (0.9 kg)", pricePerKg: 38100, kgPerUnit: 0.9, returnable: true },
         { id: "p_37", name: "\"Охотничьи\" в/к / Oxotnichii v/k (0.15kg)", pricePerKg: 75400, kgPerUnit: 0.15, returnable: true },
         { id: "p_38", name: "\"С Сыром\" / \"S Sirom\" (0.45kg)", pricePerKg: 77000, kgPerUnit: 0.45, returnable: true },
@@ -289,19 +288,19 @@
         { id: "p_04", name: "Atabekov Premium 3 / Премиум 3", pricePerKg: 94400, kgPerUnit: null, returnable: true },
         { id: "p_06", name: "\"Салями Атабеков\" / \"Salyami\" Atabekov (0.8kg)", pricePerKg: 82800, kgPerUnit: 0.8, returnable: true },
         { id: "p_07", name: "\"Астория Атабеков\" / \"Astoriya\" Atabekov (0.8kg)", pricePerKg: 76400, kgPerUnit: 0.8, returnable: true },
-        { id: "p_09", name: "Атабеков ПК 40 / Atabekov PK 40 0,6 кг", pricePerKg: 90300, kgPerUnit: 0.6, returnable: true },
-        { id: "p_10", name: "Лаззат Б1 / Lazzat B1 (0.4kg)", pricePerKg: 30000, kgPerUnit: 0.4, returnable: true },
+        { id: "p_09", name: "Атабеков ПК 40 / Atabekov PK 40 0,6 кг", pricePerKg: 90300, kgPerUnit: 0.6, img: "pkata.jpg", returnable: true },
+        { id: "p_10", name: "Лаззат Б1 / Lazzat B1 (0.4kg)", pricePerKg: 30000, kgPerUnit: 0.4, img: "lazza.jpg", returnable: true },
         { id: "p_12", name: "Верона Атабеков / Verona Atabekov (0.5 шт)", pricePerKg: 41500, kgPerUnit: null, returnable: true },
         { id: "p_13", name: "Атабеков \"Favorit\" / Atabekov \"Favorit\" (шт)", pricePerKg: 37800, kgPerUnit: null, returnable: true },
         { id: "p_15", name: "Атабеков 60 / Atabekov 60 (1.2kg)", pricePerKg: 82800, kgPerUnit: 1.2, returnable: true },
         { id: "p_31", name: "\"Атабеков\" А.А / \"Atabekov\" А.А (0,6 шт)", pricePerKg: 54000, kgPerUnit: null, returnable: true },
         { id: "p_34", name: "Краковская Говяжья / Krakovskaya Govyajya (0.2kg)", pricePerKg: 67200, kgPerUnit: 0.2, returnable: true },
-        { id: "p_35", name: "\"Венские пирамида\" в/к / \"Venskie piramida\" v/k (0.7kg)", pricePerKg: 47100, kgPerUnit: 0.7, returnable: true },
-        { id: "p_40", name: "\"Милано\" 55 / \"Milano\" 55 (0.8kg)", pricePerKg: 46300, kgPerUnit: 0.8, returnable: true },
+        { id: "p_35", name: "\"Венские пирамида\" в/к / \"Venskie piramida\" v/k (0.7kg)", pricePerKg: 47100, kgPerUnit: 0.7, img: "pira.jpg", returnable: true },
+        { id: "p_40", name: "\"Милано\" 55 / \"Milano\" 55 (0.8kg)", pricePerKg: 46300, kgPerUnit: 0.8, img: "mila.jpg", returnable: true },
         { id: "p_44", name: "\"Пукон\" Атабеков в/к / \"Pukon\" v/k (1.2kg)", pricePerKg: 96200, kgPerUnit: 1.2, returnable: true },
-        { id: "p_45", name: "\"Милано\" в/к / Milano v/k (шт)", pricePerKg: 25300, kgPerUnit: null, returnable: true },
-        { id: "p_46", name: "\"Коко\" Афсона / \"Koko\" Afsona (шт)", pricePerKg: 23900, kgPerUnit: null, returnable: true },
-        { id: "p_47", name: "Краковская Афсона / \"Krakovskaya Afsona...\" (0.35kg)", pricePerKg: 45300, kgPerUnit: 0.35, returnable: true },
+        { id: "p_45", name: "\"Милано\" в/к / Milano v/k (шт)", pricePerKg: 25300, kgPerUnit: null, img: "mil.jpg", returnable: true },
+        { id: "p_46", name: "\"Коко\" Афсона / \"Koko\" Afsona (шт)", pricePerKg: 23900, kgPerUnit: null, img: "koko.jpg", returnable: true },
+        { id: "p_47", name: "Краковская Афсона / \"Krakovskaya Afsona...\" (0.35kg)", pricePerKg: 45300, kgPerUnit: 0.35, img: "krak.jpg", returnable: true },
         { id: "p_49", name: "\"Асл Сервелат\" / \"Asl Servelat\" Atabekov (0.8kg)", pricePerKg: 111800, kgPerUnit: 0.8, returnable: true },
         { id: "p_50", name: "\"Атабеков\" А.А в/к / \"Atabekov\" A.A (шт)", pricePerKg: 46300, kgPerUnit: null, returnable: true },
         { id: "p_51", name: "\"Атабеков\" А.А / \"Atabekov\" A.A (0.2kg)", pricePerKg: 93100, kgPerUnit: 0.2, returnable: true }
@@ -313,10 +312,10 @@
         { id: "p_20", name: "Колбаса \"Шедевр\" Атабеков / \"Shedevr\" Atabekov (2.5 kg)", pricePerKg: 72200, kgPerUnit: 2.5, returnable: true },
         { id: "p_36", name: "Докторская по традиции / Doktorskaya po traditsi (0.9kg)", pricePerKg: 41200, kgPerUnit: 0.9, returnable: true },
         { id: "p_48", name: "Колбаса \"Шедевр\" М / \"Shedevr\" M (1.5 kg)", pricePerKg: 40500, kgPerUnit: 1.5, returnable: true },
-        { id: "p_52", name: "\"Особая Докторская Атабеков\" / \"Doktorskaya Povar\" (0.9kg)", pricePerKg: 72900, kgPerUnit: 0.9, returnable: true }
+        { id: "p_52", name: "\"Особая Докторская Атабеков\" / \"Doktorskaya Povar\" (0.9kg)", pricePerKg: 72900, kgPerUnit: 0.9, img: "osob.jpg", returnable: true }
       ],
       "Деликатесы": [
-        { id: "p_11", name: "Асл Покиза \"Тил\" в/к янги / Asl Pokiza \"Til\" v/k (0.7kg)", pricePerKg: 155000, kgPerUnit: 0.7, returnable: true },
+        { id: "p_11", name: "Асл Покиза \"Тил\" в/к янги / Asl Pokiza \"Til\" v/k (0.7kg)", pricePerKg: 155000, kgPerUnit: 0.7, img: "till.jpg", returnable: true },
         { id: "p_14", name: "Куриное \"Филе\" / Kurinniy Baliq (0.4кг)", pricePerKg: 61200, kgPerUnit: 0.4, returnable: true },
         { id: "p_16", name: "Асл Покиза \"Кази\" 700гр / Asl Pokiza \"Qazi\" (0.7kg) 700гр", pricePerKg: 357000, kgPerUnit: 0.7, returnable: true },
         { id: "p_17", name: "Куриное \"Филе\" / Kurinniy Baliq (0.6кг)", pricePerKg: 61200, kgPerUnit: 0.6, returnable: true },
@@ -336,7 +335,7 @@
     const cart = {};
 
     function getImageSrc(item) {
-      return item.img || `images/${item.id}.jpg`;
+      return item.img || "";
     }
 
     function getUnitPrice(item) {
@@ -424,19 +423,22 @@
         const entry = cart[item.id] || { qty: 0, returnedQty: 0 };
         const canReturn = isReturnAllowed(item);
         const unitPrice = getUnitPrice(item);
+        const imgSrc = getImageSrc(item);
 
         const card = document.createElement("div");
         card.className = "card";
 
-        const imgEl = document.createElement("img");
-        imgEl.className = "card-img";
-        imgEl.src = getImageSrc(item);
-        imgEl.alt = item.name;
-        imgEl.loading = "lazy";
-        imgEl.onerror = () => {
-          imgEl.style.display = "none";
-        };
-        card.appendChild(imgEl);
+        if (imgSrc) {
+          const imgEl = document.createElement("img");
+          imgEl.className = "card-img";
+          imgEl.src = imgSrc;
+          imgEl.alt = item.name;
+          imgEl.loading = "lazy";
+          imgEl.onerror = () => {
+            imgEl.style.display = "none";
+          };
+          card.appendChild(imgEl);
+        }
 
         const title = document.createElement("div");
         title.className = "title";
