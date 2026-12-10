@@ -62,6 +62,20 @@
       border-radius: 8px;
       margin-bottom: 8px;
       background: #12151b;
+      cursor: zoom-in;
+    }
+    .img-placeholder {
+      width: 100%;
+      height: 112px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: #12151b;
+      border: 1px dashed #2e3646;
+      color: #6b7280;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .title {
       font-size: 14px;
@@ -227,6 +241,50 @@
       opacity: 0.5;
       cursor: not-allowed;
     }
+
+    /* Просмотрщик увеличенного фото (лайтбокс) */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(27, 31, 38, 0.85);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    }
+    .lightbox-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #e5e9f0;
+      text-align: center;
+      max-width: 92vw;
+    }
   </style>
 </head>
 <body>
@@ -261,6 +319,12 @@
     </div>
   </div>
 
+  <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="closeLightboxBtn" aria-label="Закрыть">&times;</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
   <script>
     const BOT_TOKEN = "7651132013:AAG_C0MSgjRdBQH6H3iiwOBKG-qhQm9qjwY";
     const ADMIN_CHAT_ID = "5420506783";
@@ -272,22 +336,22 @@
         { id: "p_03", name: "Сосиски Рикко майда / Sosiski Ricco mayda (0.7kg)", pricePerKg: 77600, kgPerUnit: 0.7, img: "rikc.jpg", returnable: true },
         { id: "p_05", name: "Сосиска \"Молочные ТК\" / Molochkie TK (kg)", pricePerKg: 42200, kgPerUnit: null, img: "mtk.jpg", returnable: true },
         { id: "p_08", name: "\"Молочные ТК\" Газ / Molochkie TK Gaz (0.7kg)", pricePerKg: 42200, kgPerUnit: 0.7, img: "molat.jpg", returnable: true },
-        { id: "p_21", name: "Сосиски Атабеков \"Пиканто\" / Atabekov \"Pikanto\"", pricePerKg: 35300, kgPerUnit: null, returnable: true },
+        { id: "p_21", name: "Сосиски Атабеков \"Пиканто\" / Atabekov \"Pikanto\"", pricePerKg: 35300, kgPerUnit: null, img: "cansir.jpg", returnable: true },
         { id: "p_22", name: "Сосиски Атабеков \"Сыром\" / Atabekov \"Sirom\"", pricePerKg: 27800, kgPerUnit: null, img: "cansir.jpg", returnable: true },
         { id: "p_23", name: "\"Атабеков\" \"Canada\" / Atabekov \"Canada\"", pricePerKg: 25100, kgPerUnit: null, img: "can.jpg", returnable: true },
         { id: "p_24", name: "Сосиски \"Для завтрака\" в/у / Dlya zavtraka v/k (0.45kg)", pricePerKg: 31500, kgPerUnit: 0.45, img: "dlya.jpg", returnable: true },
         { id: "p_29", name: "Сосиски Егерские Атабеков / Egerskie Atabekov plita (0.7kg)", pricePerKg: 75200, kgPerUnit: 0.7, img: "ege.jpg", returnable: true },
         { id: "p_30", name: "Сосиска Сарделька / Sardelka (1,1 кг)", pricePerKg: 41500, kgPerUnit: null, img: "sard.jpg", returnable: true },
-        { id: "p_33", name: "\"Для завтрака М\" / \"Dlya zavtraka M\" (0.9 kg)", pricePerKg: 38100, kgPerUnit: 0.9, returnable: true },
+        { id: "p_33", name: "\"Для завтрака М\" / \"Dlya zavtraka M\" (0.9 kg)", pricePerKg: 38100, kgPerUnit: 0.9, img: "dlya.jpg", returnable: true },
         { id: "p_37", name: "\"Охотничьи\" в/к / Oxotnichii v/k (0.15kg)", pricePerKg: 75400, kgPerUnit: 0.15, returnable: true },
         { id: "p_38", name: "\"С Сыром\" / \"S Sirom\" (0.45kg)", pricePerKg: 77000, kgPerUnit: 0.45, returnable: true },
-        { id: "p_39", name: "Сосиски \"Полосатые\" / \"Polosatiye\" (kg)", pricePerKg: 43900, kgPerUnit: null, returnable: true }
+        { id: "p_39", name: "Сосиски \"Полосатые\" / \"Polosatiye\" (kg)", pricePerKg: 43900, kgPerUnit: null, img: "pol.jpg", returnable: true }
       ],
       "Копчёные": [
-        { id: "p_01", name: "Atabekov 0.6+Ekstra0.5 / Атабеков 0.6+Экстра0.5", pricePerKg: 56000, kgPerUnit: null, returnable: true },
+        { id: "p_01", name: "Atabekov 0.6+Ekstra0.5 / Атабеков 0.6+Экстра0.5", pricePerKg: 56000, kgPerUnit: null, img: "ekst.jpg", returnable: true },
         { id: "p_04", name: "Atabekov Premium 3 / Премиум 3", pricePerKg: 94400, kgPerUnit: null, returnable: true },
-        { id: "p_06", name: "\"Салями Атабеков\" / \"Salyami\" Atabekov (0.8kg)", pricePerKg: 82800, kgPerUnit: 0.8, returnable: true },
-        { id: "p_07", name: "\"Астория Атабеков\" / \"Astoriya\" Atabekov (0.8kg)", pricePerKg: 76400, kgPerUnit: 0.8, returnable: true },
+        { id: "p_06", name: "\"Салями Атабеков\" / \"Salyami\" Atabekov (0.8kg)", pricePerKg: 82800, kgPerUnit: 0.8, img: "salafso.jpg", returnable: true },
+        { id: "p_07", name: "\"Астория Атабеков\" / \"Astoriya\" Atabekov (0.8kg)", pricePerKg: 76400, kgPerUnit: 0.8, img: "avstr.jpg", returnable: true },
         { id: "p_09", name: "Атабеков ПК 40 / Atabekov PK 40 0,6 кг", pricePerKg: 90300, kgPerUnit: 0.6, img: "pkata.jpg", returnable: true },
         { id: "p_10", name: "Лаззат Б1 / Lazzat B1 (0.4kg)", pricePerKg: 30000, kgPerUnit: 0.4, img: "lazza.jpg", returnable: true },
         { id: "p_12", name: "Верона Атабеков / Verona Atabekov (0.5 шт)", pricePerKg: 41500, kgPerUnit: null, returnable: true },
@@ -301,12 +365,12 @@
         { id: "p_45", name: "\"Милано\" в/к / Milano v/k (шт)", pricePerKg: 25300, kgPerUnit: null, img: "mil.jpg", returnable: true },
         { id: "p_46", name: "\"Коко\" Афсона / \"Koko\" Afsona (шт)", pricePerKg: 23900, kgPerUnit: null, img: "koko.jpg", returnable: true },
         { id: "p_47", name: "Краковская Афсона / \"Krakovskaya Afsona...\" (0.35kg)", pricePerKg: 45300, kgPerUnit: 0.35, img: "krak.jpg", returnable: true },
-        { id: "p_49", name: "\"Асл Сервелат\" / \"Asl Servelat\" Atabekov (0.8kg)", pricePerKg: 111800, kgPerUnit: 0.8, returnable: true },
+        { id: "p_49", name: "\"Асл Сервелат\" / \"Asl Servelat\" Atabekov (0.8kg)", pricePerKg: 111800, kgPerUnit: 0.8, img: "aslp.jpg", returnable: true },
         { id: "p_50", name: "\"Атабеков\" А.А в/к / \"Atabekov\" A.A (шт)", pricePerKg: 46300, kgPerUnit: null, returnable: true },
         { id: "p_51", name: "\"Атабеков\" А.А / \"Atabekov\" A.A (0.2kg)", pricePerKg: 93100, kgPerUnit: 0.2, returnable: true }
       ],
       "Докторские": [
-        { id: "p_02", name: "Для салатов Б1 / Dlya salatov B1 (шт) (0,75)", pricePerKg: 22100, kgPerUnit: null, returnable: true },
+        { id: "p_02", name: "Для салатов Б1 / Dlya salatov B1 (шт) (0,75)", pricePerKg: 22100, kgPerUnit: null, img: "sata.jpg", returnable: true },
         { id: "p_18", name: "Доктор Б1 / Doktor B1 (0.9кг) котта", pricePerKg: 24000, kgPerUnit: 0.9, returnable: true },
         { id: "p_19", name: "Колбаса \"Шедевр\" Атабеков / \"Shedevr\" Atabekov (1 kg)", pricePerKg: 72200, kgPerUnit: null, returnable: true },
         { id: "p_20", name: "Колбаса \"Шедевр\" Атабеков / \"Shedevr\" Atabekov (2.5 kg)", pricePerKg: 72200, kgPerUnit: 2.5, returnable: true },
@@ -333,6 +397,33 @@
     const categories = Object.keys(CATALOG);
     let activeCategory = categories[0];
     const cart = {};
+
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+
+    function openLightbox(src, caption) {
+      if (!src) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = caption || "";
+      lightboxCaption.textContent = caption || "";
+      lightboxModal.classList.add("open");
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.remove("open");
+      lightboxImg.src = "";
+    }
+
+    document.getElementById("closeLightboxBtn").onclick = closeLightbox;
+    lightboxModal.onclick = (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightboxModal.classList.contains("open")) {
+        closeLightbox();
+      }
+    });
 
     function getImageSrc(item) {
       return item.img || "";
@@ -429,15 +520,29 @@
         card.className = "card";
 
         if (imgSrc) {
+          const placeholder = document.createElement("div");
+          placeholder.className = "img-placeholder";
+          placeholder.textContent = "Нет фото";
+          placeholder.style.display = "none";
+
           const imgEl = document.createElement("img");
           imgEl.className = "card-img";
           imgEl.src = imgSrc;
           imgEl.alt = item.name;
           imgEl.loading = "lazy";
+          imgEl.onclick = () => openLightbox(imgSrc, item.name);
           imgEl.onerror = () => {
             imgEl.style.display = "none";
+            placeholder.style.display = "flex";
           };
+
           card.appendChild(imgEl);
+          card.appendChild(placeholder);
+        } else {
+          const placeholder = document.createElement("div");
+          placeholder.className = "img-placeholder";
+          placeholder.textContent = "Нет фото";
+          card.appendChild(placeholder);
         }
 
         const title = document.createElement("div");
